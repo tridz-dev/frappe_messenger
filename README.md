@@ -1,3 +1,7 @@
+# ⚠️ Important Alert
+
+The frontend of this app is being migrated from an existing codebase. It is not advised to use in production environments yet.
+
 # Frappe Messenger
 
 Frappe Messenger lets you manage and reply to messages from Facebook Messenger, Instagram, and WhatsApp — all inside your Frappe or CRM system.
@@ -85,6 +89,14 @@ bench --site your-site.local install-app frappe_messenger
 - *WhatsApp support requires the [Frappe WhatsApp app](https://github.com/shridarpatil/frappe_whatsapp) to be installed and configured.*
 - *Auto-assignment based on user availability requires the [Raven app](https://github.com/The-Commit-Company/raven) to be installed and configured.*
 - *For advanced helpdesk features, see [Frappe Helpdesk](https://github.com/frappe/helpdesk).* 
+Product Roadmap
+
+## Planned future enhancements include:
+
+- Multiple WhatsApp account support
+- Multiple Instagram account support
+- Telegram Integration
+- Hooks to integrate with other Apps
 
 ## License
 
