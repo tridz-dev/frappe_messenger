@@ -1,0 +1,2 @@
+import{f as e,g as n,h as r}from"./index-08d511e5.js";const t={xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round",class:"h-5 w-5"},c={__name:"ChevronDownIcon",setup(s){return(l,o)=>(e(),n("svg",t,[...o[0]||(o[0]=[r("path",{d:"M6 9l6 6 6-6"},null,-1)])]))}};export{c as _};
+//# sourceMappingURL=ChevronDownIcon-50904d7a.js.map

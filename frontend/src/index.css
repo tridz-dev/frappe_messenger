@@ -1,0 +1,259 @@
+@import 'frappe-ui/src/fonts/Inter/inter.css';
+@import './themes.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Theme Utilities */
+@layer utilities {
+	/* Typography Utilities */
+	.font-theme-sans { font-family: var(--font-family-sans); }
+	.font-theme-mono { font-family: var(--font-family-mono); }
+	
+	.text-theme-xs { font-size: var(--text-xs); }
+	.text-theme-sm { font-size: var(--text-sm); }
+	.text-theme-base { font-size: var(--text-base); }
+	.text-theme-lg { font-size: var(--text-lg); }
+	.text-theme-xl { font-size: var(--text-xl); }
+	.text-theme-2xl { font-size: var(--text-2xl); }
+	.text-theme-3xl { font-size: var(--text-3xl); }
+	
+	.leading-theme-tight { line-height: var(--leading-tight); }
+	.leading-theme-normal { line-height: var(--leading-normal); }
+	.leading-theme-relaxed { line-height: var(--leading-relaxed); }
+	
+	.font-theme-normal { font-weight: var(--font-normal); }
+	.font-theme-medium { font-weight: var(--font-medium); }
+	.font-theme-semibold { font-weight: var(--font-semibold); }
+	.font-theme-bold { font-weight: var(--font-bold); }
+	
+	/* Spacing Utilities */
+	.space-theme-xs { width: var(--space-xs); height: var(--space-xs); }
+	.space-theme-sm { width: var(--space-sm); height: var(--space-sm); }
+	.space-theme-md { width: var(--space-md); height: var(--space-md); }
+	.space-theme-lg { width: var(--space-lg); height: var(--space-lg); }
+	.space-theme-xl { width: var(--space-xl); height: var(--space-xl); }
+	.space-theme-2xl { width: var(--space-2xl); height: var(--space-2xl); }
+	.space-theme-3xl { width: var(--space-3xl); height: var(--space-3xl); }
+	.space-theme-4xl { width: var(--space-4xl); height: var(--space-4xl); }
+	
+	.gap-theme-xs { gap: var(--space-xs); }
+	.gap-theme-sm { gap: var(--space-sm); }
+	.gap-theme-md { gap: var(--space-md); }
+	.gap-theme-lg { gap: var(--space-lg); }
+	.gap-theme-xl { gap: var(--space-xl); }
+	.gap-theme-2xl { gap: var(--space-2xl); }
+	.gap-theme-3xl { gap: var(--space-3xl); }
+	.gap-theme-4xl { gap: var(--space-4xl); }
+	
+	  .m-theme-xs { margin: var(--space-xs); }
+  .m-theme-sm { margin: var(--space-sm); }
+  .m-theme-md { margin: var(--space-md); }
+  .m-theme-lg { margin: var(--space-lg); }
+  .m-theme-xl { margin: var(--space-xl); }
+  .m-theme-2xl { margin: var(--space-2xl); }
+  .m-theme-3xl { margin: var(--space-3xl); }
+  .m-theme-4xl { margin: var(--space-4xl); }
+  
+  /* Directional Margins */
+  .mx-theme-xs { margin-left: var(--space-xs); margin-right: var(--space-xs); }
+  .mx-theme-sm { margin-left: var(--space-sm); margin-right: var(--space-sm); }
+  .mx-theme-md { margin-left: var(--space-md); margin-right: var(--space-md); }
+  .mx-theme-lg { margin-left: var(--space-lg); margin-right: var(--space-lg); }
+  .mx-theme-xl { margin-left: var(--space-xl); margin-right: var(--space-xl); }
+  .mx-theme-2xl { margin-left: var(--space-2xl); margin-right: var(--space-2xl); }
+  .mx-theme-3xl { margin-left: var(--space-3xl); margin-right: var(--space-3xl); }
+  .mx-theme-4xl { margin-left: var(--space-4xl); margin-right: var(--space-4xl); }
+  
+  .my-theme-xs { margin-top: var(--space-xs); margin-bottom: var(--space-xs); }
+  .my-theme-sm { margin-top: var(--space-sm); margin-bottom: var(--space-sm); }
+  .my-theme-md { margin-top: var(--space-md); margin-bottom: var(--space-md); }
+  .my-theme-lg { margin-top: var(--space-lg); margin-bottom: var(--space-lg); }
+  .my-theme-xl { margin-top: var(--space-xl); margin-bottom: var(--space-xl); }
+  .my-theme-2xl { margin-top: var(--space-2xl); margin-bottom: var(--space-2xl); }
+  .my-theme-3xl { margin-top: var(--space-3xl); margin-bottom: var(--space-3xl); }
+  .my-theme-4xl { margin-top: var(--space-4xl); margin-bottom: var(--space-4xl); }
+  
+  .mt-theme-xs { margin-top: var(--space-xs); }
+  .mt-theme-sm { margin-top: var(--space-sm); }
+  .mt-theme-md { margin-top: var(--space-md); }
+  .mt-theme-lg { margin-top: var(--space-lg); }
+  .mt-theme-xl { margin-top: var(--space-xl); }
+  .mt-theme-2xl { margin-top: var(--space-2xl); }
+  .mt-theme-3xl { margin-top: var(--space-3xl); }
+  .mt-theme-4xl { margin-top: var(--space-4xl); }
+  
+  .mb-theme-xs { margin-bottom: var(--space-xs); }
+  .mb-theme-sm { margin-bottom: var(--space-sm); }
+  .mb-theme-md { margin-bottom: var(--space-md); }
+  .mb-theme-lg { margin-bottom: var(--space-lg); }
+  .mb-theme-xl { margin-bottom: var(--space-xl); }
+  .mb-theme-2xl { margin-bottom: var(--space-2xl); }
+  .mb-theme-3xl { margin-bottom: var(--space-3xl); }
+  .mb-theme-4xl { margin-bottom: var(--space-4xl); }
+  
+  .ml-theme-xs { margin-left: var(--space-xs); }
+  .ml-theme-sm { margin-left: var(--space-sm); }
+  .ml-theme-md { margin-left: var(--space-md); }
+  .ml-theme-lg { margin-left: var(--space-lg); }
+  .ml-theme-xl { margin-left: var(--space-xl); }
+  .ml-theme-2xl { margin-left: var(--space-2xl); }
+  .ml-theme-3xl { margin-left: var(--space-3xl); }
+  .ml-theme-4xl { margin-left: var(--space-4xl); }
+  
+  .mr-theme-xs { margin-right: var(--space-xs); }
+  .mr-theme-sm { margin-right: var(--space-sm); }
+  .mr-theme-md { margin-right: var(--space-md); }
+  .mr-theme-lg { margin-right: var(--space-lg); }
+  .mr-theme-xl { margin-right: var(--space-xl); }
+  .mr-theme-2xl { margin-right: var(--space-2xl); }
+  .mr-theme-3xl { margin-right: var(--space-3xl); }
+  .mr-theme-4xl { margin-right: var(--space-4xl); }
+	
+	  .p-theme-xs { padding: var(--component-padding-xs); }
+  .p-theme-sm { padding: var(--component-padding-sm); }
+  .p-theme-md { padding: var(--component-padding-md); }
+  .p-theme-lg { padding: var(--component-padding-lg); }
+  .p-theme-xl { padding: var(--component-padding-xl); }
+  
+  /* Directional Padding */
+  .px-theme-xs { padding-left: var(--component-padding-xs); padding-right: var(--component-padding-xs); }
+  .px-theme-sm { padding-left: var(--component-padding-sm); padding-right: var(--component-padding-sm); }
+  .px-theme-md { padding-left: var(--component-padding-md); padding-right: var(--component-padding-md); }
+  .px-theme-lg { padding-left: var(--component-padding-lg); padding-right: var(--component-padding-lg); }
+  .px-theme-xl { padding-left: var(--component-padding-xl); padding-right: var(--component-padding-xl); }
+  
+  .py-theme-xs { padding-top: var(--component-padding-xs); padding-bottom: var(--component-padding-xs); }
+  .py-theme-sm { padding-top: var(--component-padding-sm); padding-bottom: var(--component-padding-sm); }
+  .py-theme-md { padding-top: var(--component-padding-md); padding-bottom: var(--component-padding-md); }
+  .py-theme-lg { padding-top: var(--component-padding-lg); padding-bottom: var(--component-padding-lg); }
+  .py-theme-xl { padding-top: var(--component-padding-xl); padding-bottom: var(--component-padding-xl); }
+  
+  .pt-theme-xs { padding-top: var(--component-padding-xs); }
+  .pt-theme-sm { padding-top: var(--component-padding-sm); }
+  .pt-theme-md { padding-top: var(--component-padding-md); }
+  .pt-theme-lg { padding-top: var(--component-padding-lg); }
+  .pt-theme-xl { padding-top: var(--component-padding-xl); }
+  
+  .pb-theme-xs { padding-bottom: var(--component-padding-xs); }
+  .pb-theme-sm { padding-bottom: var(--component-padding-sm); }
+  .pb-theme-md { padding-bottom: var(--component-padding-md); }
+  .pb-theme-lg { padding-bottom: var(--component-padding-lg); }
+  .pb-theme-xl { padding-bottom: var(--component-padding-xl); }
+  
+  .pl-theme-xs { padding-left: var(--component-padding-xs); }
+  .pl-theme-sm { padding-left: var(--component-padding-sm); }
+  .pl-theme-md { padding-left: var(--component-padding-md); }
+  .pl-theme-lg { padding-left: var(--component-padding-lg); }
+  .pl-theme-xl { padding-left: var(--component-padding-xl); }
+  
+  .pr-theme-xs { padding-right: var(--component-padding-xs); }
+  .pr-theme-sm { padding-right: var(--component-padding-sm); }
+  .pr-theme-md { padding-right: var(--component-padding-md); }
+  .pr-theme-lg { padding-right: var(--component-padding-lg); }
+  .pr-theme-xl { padding-right: var(--component-padding-xl); }
+	
+	/* Border Radius Utilities */
+	.rounded-theme-xs { border-radius: var(--border-radius-xs); }
+	.rounded-theme-sm { border-radius: var(--border-radius-sm); }
+	.rounded-theme-md { border-radius: var(--border-radius-md); }
+	.rounded-theme-lg { border-radius: var(--border-radius-lg); }
+	.rounded-theme-xl { border-radius: var(--border-radius-xl); }
+	.rounded-theme-2xl { border-radius: var(--border-radius-2xl); }
+	
+	/* Component Size Utilities */
+	.input-theme-sm { height: var(--input-height-sm); }
+	.input-theme-md { height: var(--input-height-md); }
+	.input-theme-lg { height: var(--input-height-lg); }
+	
+	  .btn-theme-sm { height: var(--button-height-sm); }
+  .btn-theme-md { height: var(--button-height-md); }
+  .btn-theme-lg { height: var(--button-height-lg); }
+  
+  /* Border Color Utilities */
+  .border-outline-gray-1 { border-color: rgb(var(--outline-gray-1)); }
+  .border-outline-gray-2 { border-color: rgb(var(--outline-gray-2)); }
+  .border-outline-gray-3 { border-color: rgb(var(--outline-gray-3)); }
+  .border-outline-blue-1 { border-color: rgb(var(--outline-blue-1)); }
+  .border-outline-blue-2 { border-color: rgb(var(--outline-blue-2)); }
+  .border-outline-green-1 { border-color: rgb(var(--outline-green-1)); }
+  .border-outline-green-2 { border-color: rgb(var(--outline-green-2)); }
+  .border-outline-red-1 { border-color: rgb(var(--outline-red-1)); }
+  .border-outline-red-2 { border-color: rgb(var(--outline-red-2)); }
+  .border-outline-amber-1 { border-color: rgb(var(--outline-amber-1)); }
+  .border-outline-amber-2 { border-color: rgb(var(--outline-amber-2)); }
+  
+  /* Ring Color Utilities */
+  .ring-outline-gray-1 { --tw-ring-color: rgb(var(--outline-gray-1)); }
+  .ring-outline-gray-2 { --tw-ring-color: rgb(var(--outline-gray-2)); }
+  .ring-outline-gray-3 { --tw-ring-color: rgb(var(--outline-gray-3)); }
+  .ring-outline-blue-1 { --tw-ring-color: rgb(var(--outline-blue-1)); }
+  .ring-outline-blue-2 { --tw-ring-color: rgb(var(--outline-blue-2)); }
+  .ring-outline-green-1 { --tw-ring-color: rgb(var(--outline-green-1)); }
+  .ring-outline-green-2 { --tw-ring-color: rgb(var(--outline-green-2)); }
+  .ring-outline-red-1 { --tw-ring-color: rgb(var(--outline-red-1)); }
+  .ring-outline-red-2 { --tw-ring-color: rgb(var(--outline-red-2)); }
+  .ring-outline-amber-1 { --tw-ring-color: rgb(var(--outline-amber-1)); }
+  .ring-outline-amber-2 { --tw-ring-color: rgb(var(--outline-amber-2)); }
+}
+
+/* Base layer styles - Override Bootstrap table borders */
+@layer base {
+	/* Remove ListView row borders from frappe-ui */
+	.border-outline-gray-1 {
+		border-color: transparent !important;
+	}
+}
+
+@layer components {
+	/* Global component styles - theme-specific overrides are now in individual theme files */
+
+	.prose-f {
+		@apply
+		break-all
+		max-w-none
+		prose
+		prose-code:break-all
+		prose-code:whitespace-pre-wrap
+		prose-img:border
+		prose-img:rounded-lg
+		prose-sm
+		prose-table:table-fixed
+		prose-td:p-2
+		prose-td:relative
+		prose-th:bg-surface-gray-2
+		prose-th:p-2
+		prose-th:relative
+	}
+	
+	/* Theme-aware component styles */
+	.card-theme {
+		@apply bg-surface-cards border border-outline-gray-2 rounded-theme-lg p-theme-md;
+	}
+	
+	.button-theme-primary {
+		@apply bg-surface-blue-2 text-ink-white font-theme-medium rounded-theme-md px-theme-md;
+		height: var(--button-height-md);
+	}
+	
+	.button-theme-secondary {
+		@apply bg-surface-gray-2 text-ink-gray-8 border border-outline-gray-2 font-theme-medium rounded-theme-md px-theme-md;
+		height: var(--button-height-md);
+	}
+	
+	.input-theme {
+		@apply bg-surface-white border border-outline-gray-2 text-ink-gray-8 rounded-theme-md px-theme-md;
+		height: var(--input-height-md);
+		font-size: var(--text-base);
+	}
+	
+	.input-theme:focus {
+		@apply border-outline-blue-2 ring-1 ring-outline-blue-2;
+	}
+	
+	/* Beta pill styling for theme indicators */
+	.beta-pill {
+		@apply px-1.5 py-0.5 text-2xs font-medium bg-blue-100 text-blue-700 rounded-full;
+	}
+}

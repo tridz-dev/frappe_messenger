@@ -42,6 +42,10 @@ app_license = "mit"
 # include js in page
 # page_js = {"page" : "public/js/file.js"}
 
+website_route_rules = [
+	{"from_route": "/messenger/<path:app_path>", "to_route": "messenger"},
+]
+
 # include js in doctype views
 # doctype_js = {"Messenger Message" : "public/js/messenger_message_list.js"}
 doctype_list_js = {"Messenger Message" : "public/js/messenger_message_list.js"}
