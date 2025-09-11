@@ -12,8 +12,12 @@
   "recipient_id",
   "timestamp",
   "message_id",
+  "use_template",
+  "template",
+  "template_parameters",
   "column_break_nsfr",
   "conversation",
+  "platform",
   "message",
   "is_read",
   "content_type",
@@ -160,12 +164,39 @@
    "fieldtype": "Check",
    "label": "Is Auto Generated Outgoing Message",
    "read_only": 1
+  },
+  {
+   "fetch_from": "conversation.platform",
+   "fieldname": "platform",
+   "fieldtype": "Link",
+   "label": "Platform",
+   "options": "Messenger Platform"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.platform == \"WhatsApp\"",
+   "fieldname": "use_template",
+   "fieldtype": "Check",
+   "label": "Use Template"
+  },
+  {
+   "depends_on": "eval:doc.platform == \"WhatsApp\" && doc.use_template == 1",
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "WhatsApp Templates"
+  },
+  {
+   "depends_on": "eval:doc.platform == \"WhatsApp\" && doc.use_template == 1",
+   "fieldname": "template_parameters",
+   "fieldtype": "Small Text",
+   "label": "Template Parameters"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-12 21:18:13.275677",
+ "modified": "2025-09-08 01:14:31.136222",
  "modified_by": "Administrator",
  "module": "Frappe Messenger",
  "name": "Messenger Message",

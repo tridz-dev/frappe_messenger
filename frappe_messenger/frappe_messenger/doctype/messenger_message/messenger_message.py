@@ -8,6 +8,8 @@ import os
 from frappe.model.document import Document
 from frappe.utils import get_site_path,get_datetime
 from frappe_messenger.utils.notification_utils import create_crm_notification_generic
+from frappe import _
+from frappe.integrations.utils import make_post_request
 
 
 
@@ -130,9 +132,14 @@ def send_message(self,recipient_id,message):
 	if not from_meta:
 		return
 	if platform == "WhatsApp":
-		whatsapp_msg = send_whatsapp_message(self)
-		frappe.db.set_value("Messenger Message", self.name, "message_id", whatsapp_msg.message_id)
-		return
+		if self.use_template:
+			message_id = send_whatsapp_template(self)
+			frappe.db.set_value("Messenger Message", self.name, "message_id", message_id)
+			return
+		else:
+			whatsapp_msg = send_whatsapp_message(self)
+			frappe.db.set_value("Messenger Message", self.name, "message_id", whatsapp_msg.message_id)
+			return
 	frappe.log_error("Sending Message",f"Sending Message to {recipient_id} with message {message} // {self.content_type}")
 	settings = frappe.get_single("Messenger Settings")
 	url = f"{settings.url}/{settings.version}/me/messages"
@@ -311,6 +318,103 @@ def send_whatsapp_message(self):
             message=frappe.get_traceback()
         )
 		return None
+
+def send_whatsapp_template(self):
+	settings = frappe.get_single("WhatsApp Settings")
+	template_actual_name = frappe.db.get_value(
+        "WhatsApp Templates", self.template, "actual_name"
+    )
+	token = settings.get_password("token")
+	headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+	body_params = json.loads(self.template_parameters)
+
+	components = []
+	
+	if body_params:
+		if isinstance(body_params, str):
+			body_params = [body_params]
+		params = [
+            {"type": "text", "text": str(p)}
+            for p in body_params
+        ]
+		components.append({"type": "body", "parameters": params})
+	data = {
+        "messaging_product": "whatsapp",
+        "to": self.recipient_id,
+        "type": "template",
+        "template": {
+            "name": template_actual_name,
+            "language": {"code": "en"},
+            "components": components,
+        },
+    }
+	try:
+		response = make_post_request(
+            f"{settings.url}/{settings.version}/{settings.phone_id}/messages",
+            headers=headers,
+            data=json.dumps(data),
+        )
+		message_id = response["messages"][0]["id"]
+		log_whatsapp_message(
+            self.recipient_id,
+            self.template,
+            message_id,
+            self.message,
+            body_params,
+            self.reference_doctype,
+            self.reference_name,
+        )
+		if self.conversation:
+			frappe.db.set_value("Messenger Conversation", self.conversation, {
+				"last_message": self.message,
+				"last_message_time": self.creation
+			})
+		return message_id
+	except Exception as e:
+		frappe.log_error("send_whatsapp_template", f"WhatsApp Send Error: {str(e)}")
+		frappe.get_doc(
+            {
+                "doctype": "WhatsApp Notification Log",
+                "template": "Text Message",
+                "meta_data": frappe.flags.integration_request.json(),
+            }
+        ).insert(ignore_permissions=True)
+		raise
+
+def log_whatsapp_message(
+    mobile_no,
+    template_name,
+    message_id,
+    template_message=None,
+    body_params=None,
+    ref_doctype=None,
+    ref_name=None,
+	):
+	try:
+		if isinstance(body_params, list):
+			body_params = json.dumps(body_params)
+		frappe.get_doc(
+            {
+                "doctype": "WhatsApp Message",
+                "to": mobile_no,
+                "template": template_name,
+                "use_template": 1,
+                "template_parameters": body_params,
+                "message_type": "Template",
+                "message_id": message_id,
+                "message": template_message,
+                "type": "Outgoing",
+                "reference_doctype": ref_doctype,
+                "reference_name": ref_name,
+				"custom_message_from_messenger": 1,
+            }
+        ).insert(ignore_permissions=True)
+	except Exception as e:
+		frappe.log_error(
+            "log_whatsapp_message", f"Error logging WhatsApp message: {str(e)}"
+        )
+
+
 
 def track_response_time(self):
     if self.message_direction != "Outgoing":
