@@ -11,6 +11,7 @@ from frappe_messenger.utils.notification_utils import create_crm_notification_ge
 from frappe import _
 from frappe.integrations.utils import make_post_request
 
+from frappe.utils import now_datetime
 
 
 class MessengerMessage(Document):
@@ -19,6 +20,64 @@ class MessengerMessage(Document):
 		self.send_message_on_creation()
 		self.open_conversation()
 		self.send_crm_notification()
+	
+	def on_update(self):
+		apps = frappe.get_single("Installed Applications").installed_applications
+		app_array = [app.app_name for app in apps if app.app_name == "agentflo"]
+		if app_array:
+			if self.message_direction != "Incoming":
+				return
+			frappe.enqueue(
+				self.handle_agent_reply,queue="long", job_name='agent_messenger')
+		else:
+			return
+	
+	def handle_agent_reply(self):
+		"""Call AgentFlo and create Messenger Message with its reply."""
+		try:
+			from agentflo.ai.agent_integration import run_agent_sync
+			agent = frappe.db.get_single_value("Messenger Settings", "agent")
+			if not frappe.db.exists("Agent", agent):
+				frappe.throw(f"Agent '{agent}' does not exist in Agent doctype.")
+			
+			agent_doc = frappe.get_doc("Agent", agent)
+
+			result = run_agent_sync(
+				agent_name=agent,
+				prompt=self.message,
+				provider=agent_doc.provider,
+				model=agent_doc.model,
+				channel_id=self.platform,
+				external_id=self.sender_id,
+			)
+
+			if not result.get("success"):
+				frappe.log_error(f"AI agent failed: {result.get('error')}", "AI Reply Error")
+				return
+
+			ai_reply = result.get("response") or "No response from AI."
+
+			new_msg = frappe.get_doc({
+				"doctype": "Messenger Message",
+				"message": ai_reply,
+				"conversation": self.conversation,
+				"message_direction": "Outgoing",
+				"recipient_id": self.sender_id,
+				"timestamp": now_datetime(),
+				"platform":self.platform,
+				"content_type": "text",
+				"status": "Sent",
+				"use_template": 0,
+				"template": "",
+				"template_parameters": "",
+			})
+			new_msg.insert()
+			frappe.db.commit()
+
+			frappe.log_error(f"AI reply created: {new_msg.name}", "Messenger Message AI Reply")
+
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "handle_ai_reply failed")
 
 	def open_conversation(self):
 		if self.content_type == 'flow':
